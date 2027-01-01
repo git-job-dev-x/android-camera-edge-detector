@@ -4,57 +4,94 @@
 <img src="https://github.com/git-job-organization-123/android-camera-edge-detector/blob/main/edge-123.png" width="800" />
 
 
+
 ## Install on Windows
 
-
-
-**Download and install Android Studio**
-
-https://deveoper.android.com/studio/
 
 ---
 
 **Android SDK install**
 
-Install "SDK Tools" and "SDK Platform-tools" in Android Studio SDK Manager
+Install Java Development Kit (JDK).
+The Android SDK requires Java to run. Download and install a compatible JDK.
 
-Add to path:
+Download x64 installer:
+https://www.oracle.com/java/technologies/downloads/#jdk27-windows
 
-`%USERPROFILE%\AppData\Local\Android\Sdk\platform-tools`
+Install JDK.
 
-Create `local.properties` file in android-camera-edge-detector root
+Ensure the `JAVA_HOME` environment variable is set to your JDK installation folder and the bin directory is added to your system Path,
+
+Download commandlinetools-win_latest.zip:
+https://developer.android.com/studio#command-line-tools-only
+
+Create Android\sdk directory at C: (C:\Android\sdk)
+
+Extract commandlinetools-win_latest.zip to C:\Android\sdk
+
+Configure Environment Variables You need to tell Windows where the SDK tools are located so you can run them from any terminal.
+
+Open the Start menu, search for "Edit the system environment variables," and open it.
+
+Click Environment Variables.
+
+Under User variables, click New and add `ANDROID_HOME` with the value C:\Android\sdk
+
+Find the Path variable in User variables, select it, and click Edit.
+
+Add the following paths to your system's Path environment variable:
+
+`C:\Android\sdk\cmdline-tools\latest\bin`
+
+`C:\Android\sdk\platform-tools`
+
+`C:\Android\sdk\build-tools\<version>` (use version number in build-tools directory)
+
+Create `local.properties` file in android-camera-edge-detector directory.
 
 Add sdk.dir to local.properties:
 
-`sdk.dir=C\:\\Users\\<user>\\AppData\\Local\\Android\\Sdk`
+`sdk.dir=C\:\\Android\\sdk`
 
 ---
 
 **Android NDK install**
 
-Install "NDK (Native Development Kit)" in Android Studio SDK Tools
+Download android-ndk-r30-windows.zip:
+https://developer.android.com/ndk/downloads
 
-Add to path:
+Create Android\ndk directory at C: (C:\Android\ndk)
 
-`%USERPROFILE%\AppData\Local\Android\Sdk\ndk\<version>`
+Extract android-ndk-r30-windows.zip: to C:\Android\ndk
 
-Create `local.properties` file in android-camera-edge-detector root
+Configure Environment Variables You need to tell Windows where the NDK are located so you can run them from any terminal.
+
+Open the Start menu, search for "Edit the system environment variables," and open it.
+
+Click Environment Variables.
+
+Find the Path variable in User variables, select it, and click Edit.
+
+Add the following path to your system's Path environment variable:
+
+`C:\Android\ndk\<version>` (use version number in Android\ndk directory)
+
+Create `local.properties` file in android-camera-edge-detector directory.
 
 Add ndk.dir to local.properties:
 
-`ndk.dir=C\:\\Users\\<user>\\AppData\\Local\\Android\\Sdk\\ndk\\<version>`
+`ndk.dir=C\:\\Android\\ndk\\<version>` (use version number in Android\ndk directory)
 
 ---
 
 **Gradle install**
 
-Download and install:
+Download and install Gradle on Windows:
+https://docs.gradle.org/current/userguide/installation.html#ex-installing-manually
 
-https://gradle.org/install/
+Add the following path to your system's Path environment variable:
 
-Add to path:
-
-`C:\Gradle\gradle-7.6\bin`
+`C:\Gradle\gradle-<version>\bin` (use Gradle version number)
 
 ---
 
@@ -66,11 +103,21 @@ https://sourceforge.net/projects/opencvlibrary/files/4.4.0/opencv-4.4.0-android-
 
 Extract opencv-4.4.0-android-sdk.zip to C:\
 
+Create `local.properties` file in android-camera-edge-detector directory.
+
+Add opencv.dir to local.properties:
+
+`opencv.dir=C\:\\OpenCV-android-sdk\\sdk\\native\\jni\\include`
+
+---
+
+**Clone this repository**
+
+`git clone https://github.com/git-job-dev-x/android-camera-edge-detector.git`
+
 ---
 
 **Debug build**
-
-`cd C:\Users\<user>\android-camera-edge-detector`
 
 `gradle assembleDebug`
 
@@ -78,18 +125,12 @@ Install to Android device:
 
 `adb install app/build/outputs/apk/debug/app-debug.apk`
 
-app-debug.apk size: ~30 MB
-
 ---
 
 **Production build**
-
-`cd C:\Users\<user>\android-camera-edge-detector`
 
 `gradle assemble`
 
 Install to Android device:
 
 `adb install app/build/outputs/apk/debug/app-release-unsigned.apk`
-
-app-release-unsigned.apk size: ~21 MB
